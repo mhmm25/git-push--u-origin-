@@ -37,7 +37,7 @@ export async function POST(req: Request) {
 
   if (!body.schoolName?.trim() || !body.principalName?.trim() || !body.leaderName?.trim()) {
     return NextResponse.json(
-      { ok: false, error: "اسم المدرسة وقائدة المدرسة ومنفذ/ة المبادرة حقول إلزامية" },
+      { ok: false, error: "اسم المدرسة ومسمى قائد/ة المدرسة واسم منفذ/ة المبادرة حقول إلزامية" },
       { status: 400 },
     );
   }

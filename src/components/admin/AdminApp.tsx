@@ -565,7 +565,7 @@ export default function AdminApp() {
                   <label className="mb-2 block text-sm font-bold text-gold-soft">الجمهور المستهدف</label>
                   <div className="flex flex-wrap gap-2">
                     {AUDIENCES.map((a) => (
-                      <button key={a} type="button" onClick={() => setForm({ ...form, audience: a })}
+                      <button key={a} type="button" onClick={() => setForm({ ...form, audience: a, principalTitle: a === "للطلاب" ? "مدير المدرسة" : a === "للطالبات" ? "قائدة المدرسة" : form.principalTitle })}
                         className={`rounded-full border px-4 py-2 text-sm font-bold transition ${form.audience === a ? "border-gold bg-gold/15 text-gold-soft" : "border-gold/15 text-mist hover:border-gold/40"}`}>{a}</button>
                     ))}
                   </div>

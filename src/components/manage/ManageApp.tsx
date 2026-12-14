@@ -376,7 +376,7 @@ export default function ManageApp({ data }: { data: ManageData }) {
                 <label className="mb-1.5 block text-xs font-bold text-gold-soft">الجمهور المستهدف</label>
                 <div className="flex flex-wrap gap-1.5">
                   {AUDIENCES.map((a) => (
-                    <button key={a} type="button" onClick={() => setForm({ ...form, audience: a })}
+                    <button key={a} type="button" onClick={() => setForm({ ...form, audience: a, principalTitle: a === "للطلاب" ? "مدير المدرسة" : a === "للطالبات" ? "قائدة المدرسة" : form.principalTitle })}
                       className={`rounded-full border px-3 py-1.5 text-xs font-bold transition ${form.audience === a ? "border-gold bg-gold/15 text-gold-soft" : "border-gold/15 text-mist hover:border-gold/40"}`}>{a}</button>
                   ))}
                 </div>
