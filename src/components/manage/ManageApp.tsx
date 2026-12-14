@@ -35,6 +35,8 @@ export type ManageData = {
     principalName: string;
     leaderName: string;
     leaderRole: string;
+    audience: string;
+    stage: string;
     createdAt: string;
   };
   stats: {
@@ -55,7 +57,9 @@ export type ManageData = {
   }[];
 };
 
-const ROLES = ["رائدة النشاط", "معلمة", "الموجهة الطلابية", "وكيلة", "قائدة المدرسة", "أخرى"];
+const ROLES = ["رائدة/رائد النشاط", "معلمة/معلم", "الموجهة/الموجه الطلابي", "وكيلة/وكيل", "قائدة/قائد المدرسة", "أخرى"];
+const AUDIENCES = ["للطالبات والطلاب", "للطالبات", "للطلاب"];
+const STAGES = ["جميع المراحل الدراسية", "المرحلة الابتدائية", "المرحلة المتوسطة", "المرحلة الثانوية"];
 
 function BarChart({ days }: { days: ManageData["stats"]["days"] }) {
   const W = 720;
@@ -148,6 +152,8 @@ export default function ManageApp({ data }: { data: ManageData }) {
     principalName: initiative.principalName,
     leaderName: initiative.leaderName,
     leaderRole: initiative.leaderRole,
+    audience: initiative.audience,
+    stage: initiative.stage,
   });
   const [saving, setSaving] = useState(false);
   const [toast, setToast] = useState("");
@@ -241,7 +247,7 @@ export default function ManageApp({ data }: { data: ManageData }) {
         >
           <Lock className="mt-0.5 h-5 w-5 flex-none text-gold" />
           <p className="text-sm leading-loose text-gold-soft">
-            هذه صفحتك الخاصة برابط التعديل — <b>لا تشاركيها مع أحد</b>. من هنا فقط تتابعين
+            هذه صفحتك الخاصة برابط التعديل — <b>لا تشاركها مع أحد</b>. من هنا فقط تتابعن
             التحليلات وتنزلين التقرير الرسمي. زائرات رابط المشاهدة لا يستطعن الوصول لهذه
             الصفحة ولا للتقرير، ولا نطلب منك رفع أي شواهد — كل الإثباتات تُجمع آلياً.
           </p>
@@ -328,7 +334,7 @@ export default function ManageApp({ data }: { data: ManageData }) {
                 />
               </div>
               <div>
-                <label className="mb-1.5 block text-xs font-bold text-gold-soft">منفذة المبادرة</label>
+                <label className="mb-1.5 block text-xs font-bold text-gold-soft">منفذ/ة المبادرة</label>
                 <input
                   className="input-dark !py-3 text-sm"
                   value={form.leaderName}
@@ -336,7 +342,7 @@ export default function ManageApp({ data }: { data: ManageData }) {
                 />
               </div>
               <div>
-                <label className="mb-1.5 block text-xs font-bold text-gold-soft">صفة المنفذة</label>
+                <label className="mb-1.5 block text-xs font-bold text-gold-soft">صفة المنفذ/ة</label>
                 <div className="flex flex-wrap gap-1.5">
                   {ROLES.map((r) => (
                     <button
@@ -351,6 +357,24 @@ export default function ManageApp({ data }: { data: ManageData }) {
                     >
                       {r}
                     </button>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <label className="mb-1.5 block text-xs font-bold text-gold-soft">الجمهور المستهدف</label>
+                <div className="flex flex-wrap gap-1.5">
+                  {AUDIENCES.map((a) => (
+                    <button key={a} type="button" onClick={() => setForm({ ...form, audience: a })}
+                      className={`rounded-full border px-3 py-1.5 text-xs font-bold transition ${form.audience === a ? "border-gold bg-gold/15 text-gold-soft" : "border-gold/15 text-mist hover:border-gold/40"}`}>{a}</button>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <label className="mb-1.5 block text-xs font-bold text-gold-soft">المرحلة الدراسية</label>
+                <div className="flex flex-wrap gap-1.5">
+                  {STAGES.map((st) => (
+                    <button key={st} type="button" onClick={() => setForm({ ...form, stage: st })}
+                      className={`rounded-full border px-3 py-1.5 text-xs font-bold transition ${form.stage === st ? "border-gold bg-gold/15 text-gold-soft" : "border-gold/15 text-mist hover:border-gold/40"}`}>{st}</button>
                   ))}
                 </div>
               </div>
@@ -381,7 +405,7 @@ export default function ManageApp({ data }: { data: ManageData }) {
               {participants.length === 0 ? (
                 <p className="px-7 py-14 text-center text-sm leading-loose text-mist">
                   <Sparkles className="mx-auto mb-3 h-7 w-7 text-gold" />
-                  لا توجد تسجيلات بعد — شاركي رابط المشاهدة مع الفئة المستهدفة
+                  لا توجد تسجيلات بعد — شارك رابط المشاهدة مع الفئة المستهدفة
                   وستظهر المشاركات هنا لحظياً.
                 </p>
               ) : (

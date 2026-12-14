@@ -19,9 +19,11 @@ export const initiatives = pgTable("initiatives", {
   manageToken: text("manage_token").notNull().unique(), // رابط التعديل الخاص
   title: text("title").notNull().default("مبادرة يامال العز"),
   region: text("region").notNull().default(""), // المنطقة التعليمية
+  audience: text("audience").notNull().default("للطالبات والطلاب"), // جمهور النسخة
+  stage: text("stage").notNull().default("جميع المراحل الدراسية"), // المرحلة الدراسية
   schoolName: text("school_name").notNull(),
   principalName: text("principal_name").notNull(), // قائدة المدرسة
-  leaderName: text("leader_name").notNull(), // منفذة المبادرة
+  leaderName: text("leader_name").notNull(), // منفذ/ة المبادرة
   leaderRole: text("leader_role").notNull().default("رائدة النشاط"),
   createdAt: timestamp("created_at", { withTimezone: true })
     .defaultNow()

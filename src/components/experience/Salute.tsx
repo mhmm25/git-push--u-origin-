@@ -84,7 +84,7 @@ export default function Salute({
             }`}
           >
             <HandMetal className="h-6 w-6" />
-            {saluted ? "تحية أخرى للعلَم" : "أدِّ التحية الآن"}
+            {saluted ? "تحية أخرى للعلَم" : "أدُّوا التحية الآن"}
           </motion.button>
         </div>
 
@@ -95,7 +95,7 @@ export default function Salute({
               animate={{ opacity: 1, y: 0 }}
               className="mt-6 text-mint"
             >
-              أدّيتِ التحية — سيُدوَّن ذلك في سجل مشاركتك عند التسجيل
+              أدّيتَ التحية — سيُدوَّن ذلك في سجل مشاركتك عند التسجيل
             </motion.p>
           )}
         </AnimatePresence>

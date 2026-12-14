@@ -10,6 +10,8 @@ export type ReportData = {
     manageToken: string;
     title: string;
     region: string;
+    audience: string;
+    stage: string;
     schoolName: string;
     principalName: string;
     leaderName: string;
@@ -137,7 +139,13 @@ export default function ReportDoc({ data }: { data: ReportData }) {
               </td>
             </tr>
             <tr>
-              <td className={`${td} bg-[#0e7a4f]/10 font-bold`}>منفذة المبادرة</td>
+              <td className={`${td} bg-[#0e7a4f]/10 font-bold`}>الجمهور المستهدف</td>
+              <td className={td}>{initiative.audience}</td>
+              <td className={`${td} bg-[#0e7a4f]/10 font-bold`}>المرحلة الدراسية</td>
+              <td className={td}>{initiative.stage}</td>
+            </tr>
+            <tr>
+              <td className={`${td} bg-[#0e7a4f]/10 font-bold`}>منفذ/ة المبادرة</td>
               <td className={td}>
                 {initiative.leaderName} ({initiative.leaderRole})
               </td>
@@ -250,10 +258,10 @@ export default function ReportDoc({ data }: { data: ReportData }) {
         {/* رابعاً: الخلاصة */}
         <SectionTitle>رابعاً: خلاصة التقرير</SectionTitle>
         <p className="print-page-break text-justify text-[15.5px] leading-[2.1]">
-          بلغ عدد من تفاعلن مع {initiative.title} عبر رابط المشاهدة ({stats.views}) مشاهدة،
-          فيما وثّقت ({stats.signups}) مشاركة مشاركتهن في سجل الاعتزاز ب{initiative.schoolName}
-          {initiative.region ? ` التابعة لتعليم ${initiative.region}` : ""}، وأدّت (
-          {stats.salutes}) منهن التحية للعلم عبر التفاعل المخصص، بمتوسط درجات بلغ (
+          بلغ عدد من شاركوا وتفاعلوا مع {initiative.title} عبر رابط المشاهدة ({stats.views}) مشاهدة،
+          فيما وثّقت ({stats.signups}) مشاركة الطلبة والطالبات وتوثيقها في سجل الاعتزاز ب{initiative.schoolName}
+          {initiative.region ? ` التابعة لتعليم ${initiative.region}` : ""}، وأدّى (
+          {stats.salutes}) منهم ومنهن التحية للعلم عبر التفاعل المخصص، بمتوسط درجات بلغ (
           {stats.avgQuiz} من 5) في الاختبار الوطني المصاحب، وبنسبة تحويل من المشاهدة إلى
           التسجيل قدرها ({stats.conversion}٪). وقد جرى توثيق هذه البيانات آلياً لحظة بلحظة عبر
           منصة «يامال العز» دون الحاجة إلى رفع أي شواهد يدوية، ويُعد هذا التقرير إثباتاً رسمياً
@@ -263,12 +271,12 @@ export default function ReportDoc({ data }: { data: ReportData }) {
         {/* التوقيعات */}
         <div className="print-page-break mt-12 grid grid-cols-2 gap-8 text-center text-[15px]">
           <div>
-            <p className="mb-1 font-bold text-[#0b5a3b]">منفذة المبادرة — {initiative.leaderRole}</p>
+            <p className="mb-1 font-bold text-[#0b5a3b]">منفذ/ة المبادرة — {initiative.leaderRole}</p>
             <p className="mb-6">{initiative.leaderName}</p>
             <p className="text-ink/70">التوقيع: ..............................</p>
           </div>
           <div>
-            <p className="mb-1 font-bold text-[#0b5a3b]">تعتمد — قائدة المدرسة</p>
+            <p className="mb-1 font-bold text-[#0b5a3b]">تعتمد — قائدة/قائد المدرسة</p>
             <p className="mb-6">{initiative.principalName}</p>
             <p className="text-ink/70">التوقيع والختم: ..............................</p>
           </div>
@@ -282,7 +290,7 @@ export default function ReportDoc({ data }: { data: ReportData }) {
           </p>
           <p>
             {withNames
-              ? "هذه النسخة تتضمن أسماء المشاركات — تُستخدم لأغراض التوثيق الرسمي فقط."
+              ? "هذه النسخة تتضمن أسماء المشاركين/المشاركات — تُستخدم لأغراض التوثيق الرسمي فقط."
               : "هذه النسخة بدون أسماء حفاظاً على خصوصية المشاركات — تتوفر نسخة بالأسماء عند الحاجة الرسمية."}
           </p>
           <p>

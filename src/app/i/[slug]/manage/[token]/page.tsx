@@ -25,6 +25,8 @@ export default async function ManagePage({
       manageToken: initiative.manageToken,
       title: initiative.title,
       region: initiative.region,
+      audience: initiative.audience,
+      stage: initiative.stage,
       schoolName: initiative.schoolName,
       principalName: initiative.principalName,
       leaderName: initiative.leaderName,

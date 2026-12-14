@@ -33,12 +33,16 @@ type InitiativeRow = {
   principalName: string;
   leaderName: string;
   leaderRole: string;
+  audience: string;
+  stage: string;
   createdAt: string;
   views: number;
   signups: number;
 };
 
-const ROLES = ["رائدة النشاط", "معلمة", "الموجهة الطلابية", "وكيلة", "قائدة المدرسة", "أخرى"];
+const ROLES = ["رائدة/رائد النشاط", "معلمة/معلم", "الموجهة/الموجه الطلابي", "وكيلة/وكيل", "قائدة/قائد المدرسة", "أخرى"];
+const AUDIENCES = ["للطالبات والطلاب", "للطالبات", "للطلاب"];
+const STAGES = ["جميع المراحل الدراسية", "المرحلة الابتدائية", "المرحلة المتوسطة", "المرحلة الثانوية"];
 
 type FormState = {
   title: string;
@@ -47,6 +51,8 @@ type FormState = {
   principalName: string;
   leaderName: string;
   leaderRole: string;
+  audience: string;
+  stage: string;
 };
 
 const emptyForm: FormState = {
@@ -55,7 +61,9 @@ const emptyForm: FormState = {
   schoolName: "",
   principalName: "",
   leaderName: "",
-  leaderRole: "رائدة النشاط",
+  leaderRole: "رائدة/رائد النشاط",
+  audience: "للطالبات والطلاب",
+  stage: "جميع المراحل الدراسية",
 };
 
 export default function AdminApp() {
@@ -137,7 +145,7 @@ export default function AdminApp() {
       await navigator.clipboard.writeText(text);
       showToast(`تم نسخ ${label} بنجاح`);
     } catch {
-      showToast("تعذر النسخ — انسخي الرابط يدوياً");
+      showToast("تعذر النسخ — انسخ الرابط يدوياً");
     }
   };
 
@@ -154,6 +162,8 @@ export default function AdminApp() {
       principalName: row.principalName,
       leaderName: row.leaderName,
       leaderRole: row.leaderRole,
+      audience: row.audience,
+      stage: row.stage,
     });
     setModal({ mode: "edit", row });
   };
@@ -326,7 +336,7 @@ export default function AdminApp() {
             <Sparkles className="mx-auto mb-5 h-10 w-10 text-gold" />
             <h2 className="mb-3 font-ruqaa text-3xl font-bold text-sand">لا توجد نسخ بعد</h2>
             <p className="mx-auto mb-8 max-w-md leading-loose text-mist">
-              أنشئي أول نسخة من مبادرة «يامال العز» بكتابة اسم المدرسة وقائدتها ومنفذة
+              أنشئ أول نسخة من مبادرة «يامال العز» بكتابة اسم المدرسة وقائدتها ومنفذ/ة
               المبادرة، وستحصلين فوراً على رابط مشاهدة ورابط تعديل خاصين بها.
             </p>
             <button onClick={openCreate} className="btn-gold px-8 py-4">
@@ -350,10 +360,12 @@ export default function AdminApp() {
                       <div className="mb-2 flex flex-wrap items-center gap-2">
                         <h2 className="text-xl font-extrabold text-sand">{r.schoolName}</h2>
                         <span className="chip !py-1 !text-[11px]">{r.leaderRole}</span>
+                        <span className="chip !py-1 !text-[11px]">{r.audience}</span>
+                        <span className="chip !py-1 !text-[11px]">{r.stage}</span>
                         {r.region && <span className="chip !py-1 !text-[11px]">تعليم {r.region}</span>}
                       </div>
                       <p className="text-sm leading-relaxed text-mist">
-                        {r.title} — منفذة المبادرة: <span className="text-sand">{r.leaderName}</span> —
+                        {r.title} — منفذ/ة المبادرة: <span className="text-sand">{r.leaderName}</span> —
                         قائدة المدرسة: <span className="text-sand">{r.principalName}</span>
                       </p>
                       <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-mist">
@@ -506,7 +518,7 @@ export default function AdminApp() {
                 </div>
                 <div>
                   <label className="mb-2 block text-sm font-bold text-gold-soft">
-                    اسم منفذة المبادرة <span className="text-gold">*</span>
+                    اسم منفذ/ة المبادرة <span className="text-gold">*</span>
                   </label>
                   <input
                     className="input-dark"
@@ -517,7 +529,7 @@ export default function AdminApp() {
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="mb-2 block text-sm font-bold text-gold-soft">صفة المنفذة</label>
+                  <label className="mb-2 block text-sm font-bold text-gold-soft">صفة المنفذ/ة</label>
                   <div className="flex flex-wrap gap-2">
                     {ROLES.map((role) => (
                       <button
@@ -532,6 +544,24 @@ export default function AdminApp() {
                       >
                         {role}
                       </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="mb-2 block text-sm font-bold text-gold-soft">الجمهور المستهدف</label>
+                  <div className="flex flex-wrap gap-2">
+                    {AUDIENCES.map((a) => (
+                      <button key={a} type="button" onClick={() => setForm({ ...form, audience: a })}
+                        className={`rounded-full border px-4 py-2 text-sm font-bold transition ${form.audience === a ? "border-gold bg-gold/15 text-gold-soft" : "border-gold/15 text-mist hover:border-gold/40"}`}>{a}</button>
+                    ))}
+                  </div>
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="mb-2 block text-sm font-bold text-gold-soft">المرحلة الدراسية</label>
+                  <div className="flex flex-wrap gap-2">
+                    {STAGES.map((st) => (
+                      <button key={st} type="button" onClick={() => setForm({ ...form, stage: st })}
+                        className={`rounded-full border px-4 py-2 text-sm font-bold transition ${form.stage === st ? "border-gold bg-gold/15 text-gold-soft" : "border-gold/15 text-mist hover:border-gold/40"}`}>{st}</button>
                     ))}
                   </div>
                 </div>
@@ -574,7 +604,7 @@ export default function AdminApp() {
                   disabled={busyId === deleting.id}
                   className="flex-1 rounded-full bg-red-500/90 py-3.5 font-bold text-white transition hover:bg-red-500 disabled:opacity-50"
                 >
-                  {busyId === deleting.id ? "جارٍ الحذف..." : "نعم، احذفي النسخة"}
+                  {busyId === deleting.id ? "جارٍ الحذف..." : "نعم، احذف النسخة"}
                 </button>
                 <button onClick={() => setDeleting(null)} className="btn-ghost flex-1 py-3.5">
                   تراجع

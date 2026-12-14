@@ -35,7 +35,7 @@ export default function RegisterForm({
     e.preventDefault();
     setError("");
     if (name.trim().length < 2) {
-      setError("فضلاً اكتبي اسمك الثلاثي بشكل صحيح");
+      setError("فضلاً اكتب اسمك الثلاثي بشكل صحيح");
       return;
     }
     setLoading(true);
@@ -76,10 +76,10 @@ export default function RegisterForm({
                 <PenLine className="h-3.5 w-3.5" /> سجل الاعتزاز
               </span>
               <h2 className="mb-3 font-ruqaa text-4xl font-bold sm:text-5xl">
-                سجّلي اسمك في <span className="gold-text">سجل الشرف</span>
+                سجّل اسمك في <span className="gold-text">سجل الشرف</span>
               </h2>
               <p className="mx-auto max-w-lg leading-loose text-mist">
-                اكتبي اسمك لتوثيق مشاركتك في مبادرة «يامال العز» واحصلي فوراً على
+                اكتب اسمك لتوثيق مشاركتك في مبادرة «يامال العز» واحصل على
                 شهادة اعتزاز رقمية باسمك ورقمك التسلسلي.
               </p>
             </div>
@@ -168,9 +168,9 @@ export default function RegisterForm({
               </p>
               {done.grade && <p className="mb-2 text-mist">{done.grade}</p>}
               <p className="mx-auto mb-8 max-w-md leading-loose text-mist">
-                قد سجّلت مشاركتها في مبادرة «يامال العز» الوطنية —
-                {schoolName} — اعتزازاً بجنود الوطن البواسل
-                {saluted ? "، وأدّت التحية للعلَم" : ""}.
+                تثبت هذه الشهادة أن الاسم أعلاه قد شارك في مبادرة «يامال العز» الوطنية —
+                {schoolName} — اعتزازاً بجنود وجنديات الوطن البواسل
+                {saluted ? "، وأدّى التحية للعلَم" : ""}.
               </p>
               <div className="mb-8 flex flex-wrap items-center justify-center gap-3 text-sm">
                 <span className="chip">رقم المشاركة: {String(done.serial).padStart(4, "0")}</span>
@@ -178,7 +178,7 @@ export default function RegisterForm({
               </div>
               <p className="flex items-center justify-center gap-2 text-xs text-mist/80">
                 <Camera className="h-4 w-4" />
-                التقطي لقطة شاشة لشهادتك واحتفظي بها
+                التقط لقطة شاشة أو احتفظ بالشهادة
               </p>
             </div>
           </motion.div>

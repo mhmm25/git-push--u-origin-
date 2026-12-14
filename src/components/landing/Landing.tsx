@@ -102,7 +102,7 @@ export default function Landing({
             </Reveal>
             <Reveal delay={0.08}>
               <h1 className="font-ruqaa text-5xl font-bold leading-[1.2] sm:text-7xl">
-                أنشئي نسختك من
+                أنشئ نسختك من
                 <br />
                 <span className="gold-text">«يامال العز»</span> في دقيقة
               </h1>
@@ -110,18 +110,18 @@ export default function Landing({
             <Reveal delay={0.18}>
               <p className="mt-7 max-w-xl text-lg leading-loose text-mist">
                 منصة تتيح لكل مدرسة إطلاق نسخة مستقلة من مبادرة «يامال العز»
-                الوطنية: صفحة تفاعلية مبهرة، رابط مشاهدة للفئة المستهدفة، رابط
-                تعديل خاص بالمنفذة، تحليلات فورية للمشاهدات والمشاركات، وتقرير
-                رسمي جاهز للطباعة بترويسة وزارة التعليم.
+                الوطنية: للطالبات والطلاب وجميع المراحل الدراسية — صفحة تفاعلية مبهرة،
+                رابط مشاهدة للفئة المستهدفة، رابط تعديل خاص بالمنفذ/ة، تحليلات فورية
+                للمشاهدات والمشاركات، وتقرير رسمي جاهز للطباعة بترويسة وزارة التعليم.
               </p>
             </Reveal>
             <Reveal delay={0.28} className="mt-10 flex flex-wrap gap-4">
               <Link href="/admin" className="btn-gold px-9 py-4">
-                <Wand2 className="h-5 w-5" /> أنشئي نسختك الآن
+                <Wand2 className="h-5 w-5" /> أنشئ نسختك الآن
               </Link>
               {demoSlug && (
                 <Link href={`/i/${demoSlug}`} className="btn-ghost px-9 py-4">
-                  <Eye className="h-5 w-5" /> شاهدي تجربة حية
+                  <Eye className="h-5 w-5" /> شاهد تجربة حية
                 </Link>
               )}
             </Reveal>
@@ -182,14 +182,14 @@ export default function Landing({
             {
               icon: School,
               step: "01",
-              title: "أنشئي نسختك",
-              desc: "من لوحة المدير: اسم المدرسة، قائدة المدرسة، واسم منفذة المبادرة (رائدة النشاط، المعلمة، الموجهة..) — وتصبح النسخة جاهزة فوراً.",
+              title: "أنشئ نسختك",
+              desc: "من لوحة المدير: اسم المدرسة، قائدة المدرسة، واسم منفذ/ة المبادرة (رائدة النشاط، المعلمة، الموجهة..) — وتصبح النسخة جاهزة فوراً.",
             },
             {
               icon: Link2,
               step: "02",
-              title: "شاركي رابط المشاهدة",
-              desc: "لكل نسخة رابط مشاهدة عام ترسلينه للفئة المستهدفة، ورابط تعديل خاص بالمنفذة لإدارة النسخة ومتابعة الأداء.",
+              title: "شارك رابط المشاهدة",
+              desc: "لكل نسخة رابط مشاهدة عام ترسلينه للفئة المستهدفة، ورابط تعديل خاص بالمنفذ/ة لإدارة النسخة ومتابعة الأداء.",
             },
             {
               icon: FileText,
@@ -217,13 +217,13 @@ export default function Landing({
         <div className="mx-auto max-w-6xl">
           <Reveal className="mb-16 text-center">
             <h2 className="font-ruqaa text-4xl font-bold sm:text-5xl">
-              كل ما تحتاجه <span className="gold-text">منفذة المبادرة</span>
+              كل ما تحتاجه <span className="gold-text">منفذ/ة المبادرة</span>
             </h2>
           </Reveal>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {[
               { icon: Copy, title: "نسخ مستقلة بالكامل", desc: "كل مدرسة تنشئ نسختها الخاصة بعدّادات وبيانات منفصلة تماماً عن غيرها." },
-              { icon: ShieldCheck, title: "رابط تعديل سري", desc: "التقارير والتحليلات والأسماء لا تظهر إلا عبر رابط التعديل الخاص بالمنفذة." },
+              { icon: ShieldCheck, title: "رابط تعديل سري", desc: "التقارير والتحليلات والأسماء لا تظهر إلا عبر رابط التعديل الخاص بالمنفذ/ة." },
               { icon: BarChart3, title: "تحليلات وإثباتات فورية", desc: "عدد المشاهدات والمسجلات والتحيات ومتوسط الاختبار — دليل تنفيذ موثّق لحظة بلحظة." },
               { icon: Printer, title: "تقارير رسمية للطباعة", desc: "قوالب وجداول منظمة بخط أميري وترويسة وزارة التعليم، مع خيار إظهار الأسماء أو إخفائها." },
               { icon: Sparkles, title: "تجربة تفاعلية مبهرة", desc: "افتتاحية سينمائية، تحية العلم التفاعلية، لعبة اختبار وطنية، وشهادة اعتزاز فورية باسم كل مشاركة." },
@@ -255,7 +255,7 @@ export default function Landing({
             جاهزة لإطلاق <span className="gold-text">مبادرتك؟</span>
           </h2>
           <p className="mx-auto mb-10 max-w-xl text-lg leading-loose text-mist">
-            ادخلي لوحة المدير، أنشئي نسخة مدرستك، وانسخي روابطها — كل ذلك في
+            ادخل لوحة المدير، أنشئ نسخة مدرستك، وانسخ روابطها — كل ذلك في
             أقل من دقيقة.
           </p>
           <Link href="/admin" className="btn-gold animate-pulse-ring px-12 py-5 text-lg">

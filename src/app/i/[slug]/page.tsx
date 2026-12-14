@@ -21,6 +21,8 @@ export default async function InitiativePage({
         slug: initiative.slug,
         title: initiative.title,
         region: initiative.region,
+        audience: initiative.audience,
+        stage: initiative.stage,
         schoolName: initiative.schoolName,
         principalName: initiative.principalName,
         leaderName: initiative.leaderName,

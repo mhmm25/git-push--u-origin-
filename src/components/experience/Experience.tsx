@@ -28,6 +28,8 @@ export type ExperienceProps = {
     slug: string;
     title: string;
     region: string;
+    audience: string;
+    stage: string;
     schoolName: string;
     principalName: string;
     leaderName: string;
@@ -202,6 +204,8 @@ export default function Experience({ initiative, stats }: ExperienceProps) {
             {initiative.region && (
               <span className="chip !bg-night/60">تعليم {initiative.region}</span>
             )}
+            <span className="chip !bg-night/60">{initiative.audience}</span>
+            <span className="chip !bg-night/60">{initiative.stage}</span>
           </motion.div>
 
           <motion.h1
@@ -221,7 +225,7 @@ export default function Experience({ initiative, stats }: ExperienceProps) {
             transition={{ duration: 1, delay: 0.35, ease: EASE }}
             className="mt-7 max-w-2xl text-lg leading-loose text-sand/85 sm:text-xl"
           >
-            مبادرة وطنية مدرسية نرفع فيها أسمى آيات الشكر والعرفان لجنودنا
+            مبادرة وطنية مدرسية نرفع فيها أسمى آيات الشكر والعرفان لجنودنا وجندياتنا
             البواسل المرابطين على الحدود — شكراً لمن يقف على الجبهات حامياً
             لهذه البلاد.
           </motion.p>
@@ -233,7 +237,7 @@ export default function Experience({ initiative, stats }: ExperienceProps) {
             className="mt-10 flex flex-wrap gap-4"
           >
             <button onClick={() => scrollTo("register")} className="btn-gold px-9 py-4">
-              <PenLine className="h-5 w-5" /> سجّلي مشاركتك
+              <PenLine className="h-5 w-5" /> سجّل مشاركتك
             </button>
             <button onClick={() => scrollTo("salute")} className="btn-ghost px-9 py-4">
               <Flag className="h-5 w-5" /> حيّي العلَم
@@ -308,7 +312,7 @@ export default function Experience({ initiative, stats }: ExperienceProps) {
             </p>
             <p className="mx-auto mt-8 max-w-2xl text-lg leading-loose text-mist">
               هم سور الوطن وحماته.. سهروا لننام، وثبتوا لنطمئن. هذه المبادرة
-              رسالة حب ووفاء من طالباتنا إلى كل جنديٍّ بواسل على ثغور الوطن.
+              رسالة حب ووفاء من طلبتنا إلى كل جنديٍّ بواسل على ثغور الوطن.
             </p>
           </Reveal>
         </div>
@@ -333,7 +337,7 @@ export default function Experience({ initiative, stats }: ExperienceProps) {
               اختبري <span className="gold-text">معلوماتك الوطنية</span>
             </h2>
             <p className="mx-auto mt-4 max-w-xl leading-loose text-mist">
-              خمسة أسئلة سريعة.. أجيبي عنها واجمعي النقاط — نتيجتك تُوثَّق مع
+              خمسة أسئلة سريعة.. أجب عنها واجمعي النقاط — نتيجتك تُوثَّق مع
               مشاركتك في سجل الاعتزاز.
             </p>
           </Reveal>
@@ -350,10 +354,11 @@ export default function Experience({ initiative, stats }: ExperienceProps) {
             صور من <span className="gold-text">العز والفخر</span>
           </h2>
         </Reveal>
-        <div className="grid gap-6 sm:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { src: "/img/flag-team.jpg", title: "راية خفّاقة", sub: "تحية العلم واجب كل مواطن" },
-            { src: "/img/female-soldier.jpg", title: "بنات الوطن", sub: "عزيمة لا تعرف المستحيل" },
+            { src: "/img/flag-team.jpg", title: "راية خفّاقة", sub: "تحية العلم واجب كل مواطن ومواطنة" },
+            { src: "/img/soldier-gear.jpg", title: "أبطالنا على الثغور", sub: "رجال يصونون حدود الوطن" },
+            { src: "/img/female-soldier.jpg", title: "بنات الوطن", sub: "نساء يقفن في صف الوطن" },
             { src: "/img/parade.jpg", title: "عرض العز", sub: "صفوف حماة الوطن البواسل" },
           ].map((g, i) => (
             <motion.figure

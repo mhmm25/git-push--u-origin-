@@ -9,8 +9,8 @@ export default function NotFound() {
         هذه الصفحة <span className="gold-text">غير موجودة</span>
       </h1>
       <p className="mb-10 max-w-md leading-loose text-mist">
-        ربما الرابط غير صحيح أو أن نسخة المبادرة قد حُذفت. تأكدي من الرابط أو
-        تواصلي مع منفذة المبادرة.
+        ربما الرابط غير صحيح أو أن نسخة المبادرة قد حُذفت. تأكد من الرابط أو
+        تواصلي مع منفذ/ة المبادرة.
       </p>
       <Link href="/" className="btn-gold px-8 py-4">
         <Home className="h-5 w-5" /> العودة للمنصة

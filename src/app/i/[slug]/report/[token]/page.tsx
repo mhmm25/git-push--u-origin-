@@ -12,7 +12,7 @@ export default async function ReportPage({
   const { slug, token } = await params;
   const initiative = await getBySlug(slug);
 
-  /* التقرير متاح حصرياً عبر رابط التعديل الخاص بالمنفذة */
+  /* التقرير متاح حصرياً عبر رابط التعديل الخاص بالمنفذ/ة */
   if (!initiative || initiative.manageToken !== token) notFound();
 
   const stats = await getStats(initiative.id);
@@ -24,6 +24,8 @@ export default async function ReportPage({
       manageToken: initiative.manageToken,
       title: initiative.title,
       region: initiative.region,
+      audience: initiative.audience,
+      stage: initiative.stage,
       schoolName: initiative.schoolName,
       principalName: initiative.principalName,
       leaderName: initiative.leaderName,
