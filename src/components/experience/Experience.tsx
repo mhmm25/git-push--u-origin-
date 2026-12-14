@@ -171,7 +171,7 @@ export default function Experience({ initiative, stats }: ExperienceProps) {
                 className="btn-gold animate-pulse-ring mt-12 px-12 py-5 text-lg"
               >
                 <MousePointerClick className="h-5 w-5" />
-                ابدئي التجربة
+                ابدأ التجربة
               </motion.button>
             </div>
           </motion.div>

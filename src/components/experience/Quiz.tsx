@@ -71,7 +71,7 @@ export default function Quiz({ onDone }: { onDone: (score: number) => void }) {
       ? "مذهل! معلوماتك الوطنية بمستوى الأبطال — يامال العز فيكِ"
       : score >= 3
         ? "رائع جداً! وطنية تستحق الفخر والاعتزاز"
-        : "بداية جميلة.. أعيدي المحاولة وارفعي رصيدك الوطني";
+        : "بداية جميلة.. أعد المحاولة وارفع رصيدك الوطني";
 
   return (
     <div className="glass gold-frame relative mx-auto w-full max-w-2xl rounded-3xl p-6 sm:p-10">

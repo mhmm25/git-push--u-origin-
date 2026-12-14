@@ -91,7 +91,7 @@ export default function RegisterForm({
                 </label>
                 <input
                   className="input-dark"
-                  placeholder="مثال: سارة عبدالله القحطاني"
+                  placeholder="مثال: محمد عبدالله القحطاني"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   maxLength={80}

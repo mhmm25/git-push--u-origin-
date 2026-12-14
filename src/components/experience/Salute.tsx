@@ -3,12 +3,11 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Flag, HandMetal } from "lucide-react";
-import SaudiFlag from "@/components/SaudiFlag";
 import CountUp from "@/components/CountUp";
 
 type Burst = { id: number; angle: number; dist: number; size: number; delay: number };
 
-/** قسم «حيّي العلم» — زر تحية تفاعلي مع انفجار جزيئات ذهبية */
+/** قسم «حيِّ العلم» — زر تحية تفاعلي مع انفجار جزيئات ذهبية */
 export default function Salute({
   salutes,
   saluted,
@@ -42,12 +41,12 @@ export default function Salute({
           <Flag className="h-3.5 w-3.5" /> لحظة اعتزاز تفاعلية
         </span>
         <h2 className="mb-5 font-ruqaa text-4xl font-bold leading-snug sm:text-5xl">
-          حيّي <span className="gold-text">العلَم</span>
+          حيِّ <span className="gold-text">العلَم</span>
           <br />
-          وأدّي التحية لوطنك
+          وأدِّ التحية لوطنك
         </h2>
         <p className="mb-9 max-w-md text-lg leading-loose text-mist max-lg:mx-auto">
-          بضغطة واحدة ترفعين التحية لعلم المملكة ولجنودنا البواسل المرابطين على
+          بضغطة واحدة ترفع التحية لعلم المملكة ولجنودنا البواسل المرابطين على
           الثغور، وتُسجَّل لحظتك ضمن إثباتات تفاعل المبادرة.
         </p>
 
@@ -93,9 +92,10 @@ export default function Salute({
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
               className="mt-6 text-mint"
             >
-              أدّيتَ التحية — سيُدوَّن ذلك في سجل مشاركتك عند التسجيل
+              أدَّيتَ التحية — سيُدوَّن ذلك في سجل مشاركتك عند التسجيل
             </motion.p>
           )}
         </AnimatePresence>
@@ -108,10 +108,18 @@ export default function Salute({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="glass gold-frame rounded-3xl p-8 sm:p-12"
+          className="glass gold-frame overflow-hidden rounded-3xl p-4 sm:p-6"
         >
-          <SaudiFlag className="mx-auto max-w-sm animate-floaty" />
-          <div className="mt-10 flex items-center justify-center gap-4 border-t border-gold/20 pt-8">
+          <div className="relative overflow-hidden rounded-2xl">
+            <img
+              src="/img/saudi-flag.jpg"
+              alt="علم المملكة العربية السعودية"
+              className="animate-kenburns aspect-[16/10] w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-night/70 via-transparent to-transparent" />
+            <p className="absolute bottom-4 right-4 font-amiri text-xl font-bold text-sand">علم المملكة العربية السعودية</p>
+          </div>
+          <div className="mt-6 flex items-center justify-center gap-4 border-t border-gold/20 pt-6">
             <div className="text-center">
               <p className="gold-text font-ruqaa text-5xl font-bold">
                 <CountUp to={salutes} />
