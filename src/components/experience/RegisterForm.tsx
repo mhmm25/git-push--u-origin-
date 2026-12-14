@@ -169,11 +169,11 @@ export default function RegisterForm({
               {done.grade && <p className="mb-2 text-mist">{done.grade}</p>}
               <p className="mx-auto mb-8 max-w-md leading-loose text-mist">
                 تثبت هذه الشهادة أن الاسم أعلاه قد شارك في مبادرة «يامال العز» الوطنية —
-                {schoolName} — اعتزازاً بجنود وجنديات الوطن البواسل
+                {schoolName} — اعتزازاً بجنود وجنود الوطن البواسل
                 {saluted ? "، وأدّى التحية للعلَم" : ""}.
               </p>
               <div className="mb-8 flex flex-wrap items-center justify-center gap-3 text-sm">
-                <span className="chip">رقم المشاركة: {String(done.serial).padStart(4, "0")}</span>
+                <span className="chip">رقم المشارك: {String(done.serial).padStart(4, "0")}</span>
                 <span className="chip">{fmtHijri(new Date())}</span>
               </div>
               <p className="flex items-center justify-center gap-2 text-xs text-mist/80">

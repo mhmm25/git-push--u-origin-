@@ -10,7 +10,7 @@ export default function NotFound() {
       </h1>
       <p className="mb-10 max-w-md leading-loose text-mist">
         ربما الرابط غير صحيح أو أن نسخة المبادرة قد حُذفت. تأكد من الرابط أو
-        تواصلي مع منفذ/ة المبادرة.
+        تواصلي مع منفذ المبادرة.
       </p>
       <Link href="/" className="btn-gold px-8 py-4">
         <Home className="h-5 w-5" /> العودة للمنصة

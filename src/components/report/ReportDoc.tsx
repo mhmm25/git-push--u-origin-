@@ -146,7 +146,7 @@ export default function ReportDoc({ data }: { data: ReportData }) {
               <td className={td}>{initiative.stage}</td>
             </tr>
             <tr>
-              <td className={`${td} bg-[#0e7a4f]/10 font-bold`}>منفذ/ة المبادرة</td>
+              <td className={`${td} bg-[#0e7a4f]/10 font-bold`}>منفذ المبادرة</td>
               <td className={td}>
                 {initiative.leaderName} ({initiative.leaderRole})
               </td>
@@ -176,7 +176,7 @@ export default function ReportDoc({ data }: { data: ReportData }) {
           <tbody>
             {[
               ["عدد مشاهدات رابط المبادرة", `${stats.views}`, "إجمالي من فتحوا رابط المشاهدة"],
-              ["عدد المسجلات في سجل الاعتزاز", `${stats.signups}`, "إثباتات المشاركة الموثقة بالمنصة"],
+              ["عدد المسجلات في سجل الاعتزاز", `${stats.signups}`, "إثباتات المشارك الموثقة بالمنصة"],
               ["عدد من أدّين التحية للعلم", `${stats.salutes}`, "تفاعل «حيّي العلم» داخل المبادرة"],
               ["متوسط درجات الاختبار الوطني", `${stats.avgQuiz} من 5`, "نتائج لعبة المعلومات الوطنية"],
               ["نسبة التحويل من مشاهدة إلى تسجيل", `${stats.conversion}٪`, "مؤشر فاعلية الوصول والاستجابة"],
@@ -217,15 +217,15 @@ export default function ReportDoc({ data }: { data: ReportData }) {
           </tbody>
         </table>
 
-        {/* ثالثاً: سجل المشاركات */}
+        {/* ثالثاً: سجل المشاركين */}
         <SectionTitle>
-          ثالثاً: سجل المشاركات {withNames ? "(مع الأسماء)" : "(بدون أسماء)"}
+          ثالثاً: سجل المشاركين {withNames ? "(مع الأسماء)" : "(بدون أسماء)"}
         </SectionTitle>
         <table className="w-full border-collapse text-[15px]">
           <thead>
             <tr>
               <th className={`${th} w-12`}>م</th>
-              <th className={th}>{withNames ? "اسم المشاركة" : "المشاركة"}</th>
+              <th className={th}>{withNames ? "اسم المشارك" : "المشارك"}</th>
               <th className={th}>الصف</th>
               <th className={`${th} w-24`}>الاختبار</th>
               <th className={`${th} w-28`}>تحية العلم</th>
@@ -260,7 +260,7 @@ export default function ReportDoc({ data }: { data: ReportData }) {
         <SectionTitle>رابعاً: خلاصة التقرير</SectionTitle>
         <p className="print-page-break text-justify text-[15.5px] leading-[2.1]">
           بلغ عدد من شاركوا وتفاعلوا مع {initiative.title} عبر رابط المشاهدة ({stats.views}) مشاهدة،
-          فيما وثّقت ({stats.signups}) مشاركة الطلبة والطالبات وتوثيقها في سجل الاعتزاز ب{initiative.schoolName}
+          فيما وثّقت ({stats.signups}) مشاركة الطلاب وتوثيقها في سجل الاعتزاز ب{initiative.schoolName}
           {initiative.region ? ` التابعة لتعليم ${initiative.region}` : ""}، وأدّى (
           {stats.salutes}) منهم ومنهن التحية للعلم عبر التفاعل المخصص، بمتوسط درجات بلغ (
           {stats.avgQuiz} من 5) في الاختبار الوطني المصاحب، وبنسبة تحويل من المشاهدة إلى
@@ -272,7 +272,7 @@ export default function ReportDoc({ data }: { data: ReportData }) {
         {/* التوقيعات */}
         <div className="print-page-break mt-12 grid grid-cols-2 gap-8 text-center text-[15px]">
           <div>
-            <p className="mb-1 font-bold text-[#0b5a3b]">منفذ/ة المبادرة — {initiative.leaderRole}</p>
+            <p className="mb-1 font-bold text-[#0b5a3b]">منفذ المبادرة — {initiative.leaderRole}</p>
             <p className="mb-6">{initiative.leaderName}</p>
             <p className="text-ink/70">التوقيع: ..............................</p>
           </div>
@@ -291,8 +291,8 @@ export default function ReportDoc({ data }: { data: ReportData }) {
           </p>
           <p>
             {withNames
-              ? "هذه النسخة تتضمن أسماء المشاركين/المشاركات — تُستخدم لأغراض التوثيق الرسمي فقط."
-              : "هذه النسخة بدون أسماء حفاظاً على خصوصية المشاركات — تتوفر نسخة بالأسماء عند الحاجة الرسمية."}
+              ? "هذه النسخة تتضمن أسماء المشاركين/المشاركين — تُستخدم لأغراض التوثيق الرسمي فقط."
+              : "هذه النسخة بدون أسماء حفاظاً على خصوصية المشاركين — تتوفر نسخة بالأسماء عند الحاجة الرسمية."}
           </p>
           <p>
             رقم النسخة: {initiative.slug} — {fmtDateTime(now)}

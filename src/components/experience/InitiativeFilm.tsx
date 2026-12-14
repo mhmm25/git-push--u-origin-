@@ -7,7 +7,7 @@ import { Film, Play, Square, Volume2, X } from "lucide-react";
 const SCENES = [
   { src: "/img/hero.jpg", title: "يامال العز نردّها", sub: "وجنودنا تجسّدها" },
   { src: "/img/flag-team.jpg", title: "على الثغور نقف معاً", sub: "فخر الوطن في ثبات رجاله" },
-  { src: "/img/female-soldier.jpg", title: "بنات الوطن", sub: "عزيمة وشموخ في كل ساحة" },
+  { src: "/img/flag-team.jpg", title: "تحت الراية", sub: "جنودنا عنوان الفخر" },
   { src: "/img/soldier-gear.jpg", title: "سهرٌ من أجل الأمان", sub: "نحن ننام وهم يسهرون" },
   { src: "/img/parade.jpg", title: "صفوف العز", sub: "شكراً لحماة الوطن" },
 ];

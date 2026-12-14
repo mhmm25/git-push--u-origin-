@@ -58,9 +58,9 @@ export type ManageData = {
   }[];
 };
 
-const ROLES = ["رائدة/رائد النشاط", "معلمة/معلم", "الموجهة/الموجه الطلابي", "سفير/ة الثقافة", "مساعد إداري", "وكيلة/وكيل", "قائدة/قائد المدرسة", "أخرى"];
-const PRINCIPAL_TITLES = ["قائدة المدرسة", "مدير المدرسة"];
-const AUDIENCES = ["للطالبات والطلاب", "للطالبات", "للطلاب"];
+const ROLES = ["رائد النشاط", "معلم", "الموجه الطلابي", "سفير الثقافة", "مساعد إداري", "وكيل المدرسة", "مدير المدرسة", "أخرى"];
+const PRINCIPAL_TITLES = ["مدير المدرسة"];
+const AUDIENCES = ["للطلاب", "بنين", "مختلط"];
 const STAGES = ["جميع المراحل الدراسية", "المرحلة الابتدائية", "المرحلة المتوسطة", "المرحلة الثانوية"];
 
 function BarChart({ days }: { days: ManageData["stats"]["days"] }) {
@@ -173,7 +173,7 @@ export default function ManageApp({ data }: { data: ManageData }) {
   const copyView = async () => {
     try {
       await navigator.clipboard.writeText(viewUrl);
-      showToast("تم نسخ رابط العرض العام العام — شاركه مع الطلبة والطالبات والمنسوبين");
+      showToast("تم نسخ رابط العرض العام العام — شاركه مع الطلاب والمنسوبين");
     } catch {
       showToast("تعذر النسخ");
     }
@@ -201,7 +201,7 @@ export default function ManageApp({ data }: { data: ManageData }) {
   const cards = useMemo(
     () => [
       { icon: Eye, label: "مشاهدات الرابط", value: stats.views, hint: "كل فتح لرابط المشاهدة يُحتسب هنا" },
-      { icon: Users, label: "المسجلات في سجل الاعتزاز", value: stats.signups, hint: "إثباتات المشاركة الموثقة" },
+      { icon: Users, label: "المسجلات في سجل الاعتزاز", value: stats.signups, hint: "إثباتات المشارك الموثقة" },
       { icon: Flag, label: "أدّين التحية للعلم", value: stats.salutes, hint: "تفاعل «حيّي العلم»" },
       { icon: Award, label: "متوسط الاختبار", value: `${stats.avgQuiz} / 5`, hint: "نتائج لعبة المعلومات الوطنية" },
       { icon: Percent, label: "نسبة التحويل", value: `${stats.conversion}٪`, hint: "من مشاهدة إلى تسجيل" },
@@ -337,7 +337,7 @@ export default function ManageApp({ data }: { data: ManageData }) {
                 />
               </div>
               <div>
-                <label className="mb-1.5 block text-xs font-bold text-gold-soft">منفذ/ة المبادرة</label>
+                <label className="mb-1.5 block text-xs font-bold text-gold-soft">منفذ المبادرة</label>
                 <input
                   className="input-dark !py-3 text-sm"
                   value={form.leaderName}
@@ -345,7 +345,7 @@ export default function ManageApp({ data }: { data: ManageData }) {
                 />
               </div>
               <div>
-                <label className="mb-1.5 block text-xs font-bold text-gold-soft">صفة المنفذ/ة</label>
+                <label className="mb-1.5 block text-xs font-bold text-gold-soft">صفة المنفذ</label>
                 <div className="flex flex-wrap gap-1.5">
                   {ROLES.map((r) => (
                     <button
@@ -364,7 +364,7 @@ export default function ManageApp({ data }: { data: ManageData }) {
                 </div>
               </div>
               <div>
-                <label className="mb-1.5 block text-xs font-bold text-gold-soft">مسمى قائد/ة المدرسة</label>
+                <label className="mb-1.5 block text-xs font-bold text-gold-soft">مسمى مدير المدرسة</label>
                 <div className="flex flex-wrap gap-1.5">
                   {PRINCIPAL_TITLES.map((t) => (
                     <button key={t} type="button" onClick={() => setForm({ ...form, principalTitle: t })}
@@ -376,7 +376,7 @@ export default function ManageApp({ data }: { data: ManageData }) {
                 <label className="mb-1.5 block text-xs font-bold text-gold-soft">الجمهور المستهدف</label>
                 <div className="flex flex-wrap gap-1.5">
                   {AUDIENCES.map((a) => (
-                    <button key={a} type="button" onClick={() => setForm({ ...form, audience: a, principalTitle: a === "للطلاب" ? "مدير المدرسة" : a === "للطالبات" ? "قائدة المدرسة" : form.principalTitle })}
+                    <button key={a} type="button" onClick={() => setForm({ ...form, audience: a, principalTitle: a === "للطلاب" ? "مدير المدرسة" : a === "للطلاب" ? "مدير المدرسة" : form.principalTitle })}
                       className={`rounded-full border px-3 py-1.5 text-xs font-bold transition ${form.audience === a ? "border-gold bg-gold/15 text-gold-soft" : "border-gold/15 text-mist hover:border-gold/40"}`}>{a}</button>
                   ))}
                 </div>
@@ -406,7 +406,7 @@ export default function ManageApp({ data }: { data: ManageData }) {
           >
             <div className="flex items-center justify-between border-b border-gold/10 p-7 pb-5">
               <h2 className="flex items-center gap-2 text-xl font-extrabold text-sand">
-                <Users className="h-5 w-5 text-gold" /> سجل المشاركات
+                <Users className="h-5 w-5 text-gold" /> سجل المشاركين
                 <span className="chip !py-0.5 !text-[11px]">{participants.length}</span>
               </h2>
               <a href={reportUrl} className="btn-ghost px-4 py-2 text-xs">
@@ -418,7 +418,7 @@ export default function ManageApp({ data }: { data: ManageData }) {
                 <p className="px-7 py-14 text-center text-sm leading-loose text-mist">
                   <Sparkles className="mx-auto mb-3 h-7 w-7 text-gold" />
                   لا توجد تسجيلات بعد — شارك رابط المشاهدة مع الفئة المستهدفة
-                  وستظهر المشاركات هنا لحظياً.
+                  وستظهر المشاركين هنا لحظياً.
                 </p>
               ) : (
                 <table className="w-full text-right text-sm">

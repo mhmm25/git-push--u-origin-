@@ -37,7 +37,7 @@ export async function POST(req: Request) {
 
   if (!body.schoolName?.trim() || !body.principalName?.trim() || !body.leaderName?.trim()) {
     return NextResponse.json(
-      { ok: false, error: "اسم المدرسة ومسمى قائد/ة المدرسة واسم منفذ/ة المبادرة حقول إلزامية" },
+      { ok: false, error: "اسم المدرسة ومسمى مدير المدرسة واسم منفذ المبادرة حقول إلزامية" },
       { status: 400 },
     );
   }
@@ -52,10 +52,10 @@ export async function POST(req: Request) {
       schoolName: body.schoolName.trim(),
       principalName: body.principalName.trim(),
       leaderName: body.leaderName.trim(),
-      leaderRole: body.leaderRole?.trim() || "رائدة النشاط",
-      audience: body.audience?.trim() || "للطالبات والطلاب",
+      leaderRole: body.leaderRole?.trim() || "رائد النشاط",
+      audience: body.audience?.trim() || "للطلاب",
       stage: body.stage?.trim() || "جميع المراحل الدراسية",
-      principalTitle: body.principalTitle?.trim() || "قائدة المدرسة",
+      principalTitle: body.principalTitle?.trim() || "مدير المدرسة",
     })
     .returning();
 

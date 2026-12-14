@@ -227,7 +227,7 @@ export default function Experience({ initiative, stats }: ExperienceProps) {
             transition={{ duration: 1, delay: 0.35, ease: EASE }}
             className="mt-7 max-w-2xl text-lg leading-loose text-sand/85 sm:text-xl"
           >
-            مبادرة وطنية مدرسية نرفع فيها أسمى آيات الشكر والعرفان لجنودنا وجندياتنا
+            مبادرة وطنية مدرسية نرفع فيها أسمى آيات الشكر والعرفان لجنودنا وجنودنا
             البواسل المرابطين على الحدود — شكراً لمن يقف على الجبهات حامياً
             لهذه البلاد.
           </motion.p>
@@ -320,12 +320,12 @@ export default function Experience({ initiative, stats }: ExperienceProps) {
         </Reveal>
         <div className="grid gap-5 md:grid-cols-2">
           {[
-            { n: "٠١", title: "عن المبادرة", body: "مبادرة يامال العز دعوة تربوية وطنية تعمّق الانتماء والاعتزاز بجنود وجنديات الوطن، وتعرّف الطلبة بدورهم في حماية أمن البلاد واستقرارها." },
+            { n: "٠١", title: "عن المبادرة", body: "مبادرة يامال العز دعوة تربوية وطنية تعمّق الانتماء والاعتزاز بجنود وجنود الوطن، وتعرّف الطلبة بدورهم في حماية أمن البلاد واستقرارها." },
             { n: "٠٢", title: "الأهداف", body: "تعزيز الهوية الوطنية، وترسيخ قيم الشكر والوفاء لحماة الوطن، ونشر ثقافة الاعتزاز بالعلم والنشيد والانتماء الوطني في الحياة المدرسية." },
-            { n: "٠٣", title: "الفئات المستهدفة", body: "الطلبة والطالبات والمعلمون والمعلمات والإداريون وجميع منسوبو المدرسة في المرحلة الابتدائية والمتوسطة والثانوية، وجميع المراحل بحسب نسخة المدرسة." },
+            { n: "٠٣", title: "الفئات المستهدفة", body: "الطلاب والمعلمون والمعلمون والإداريون وجميع منسوبو المدرسة في المرحلة الابتدائية والمتوسطة والثانوية، وجميع المراحل بحسب نسخة المدرسة." },
             { n: "٠٤", title: "آلية التنفيذ", body: "تطلق المدرسة رابطها الخاص، ويتفاعل الطلبة مع الفيلم والأناشيد والاختبار والطباعة، ثم يسجلون في سجل الاعتزاز وتُرصد نتائجهم تلقائياً في لوحة المتابعة." },
-            { n: "٠٥", title: "المتابعة والقياس", body: "تتابع المنفذ/ة عدد المشاهدات والمشاركات ودرجات الاختبار والتفاعل اليومي من رابطها الخاص، مع خلو التقرير من الأسماء أو إظهارها عند الحاجة الرسمية." },
-            { n: "٠٦", title: "الخاتمة", body: "رسالة وفاء من المجتمع المدرسي إلى جنود وجنديات الوطن: يامال العز نردّها.. وجنودنا تجسّدها — تقديراً وحباً ووفاءً لمن يقفون على الثغور." },
+            { n: "٠٥", title: "المتابعة والقياس", body: "تتابع المنفذ عدد المشاهدات والمشاركين ودرجات الاختبار والتفاعل اليومي من رابطها الخاص، مع خلو التقرير من الأسماء أو إظهارها عند الحاجة الرسمية." },
+            { n: "٠٦", title: "الخاتمة", body: "رسالة وفاء من المجتمع المدرسي إلى جنود وجنود الوطن: يامال العز نردّها.. وجنودنا تجسّدها — تقديراً وحباً ووفاءً لمن يقفون على الثغور." },
           ].map((item) => (
             <Reveal key={item.n} delay={Number(item.n.replace("٠","")) * 0.04}>
               <article className="glass group h-full rounded-3xl border-r-4 border-gold/60 p-7 transition-transform duration-500 hover:-translate-y-1">
@@ -396,11 +396,10 @@ export default function Experience({ initiative, stats }: ExperienceProps) {
             صور من <span className="gold-text">العز والفخر</span>
           </h2>
         </Reveal>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-6 sm:grid-cols-3">
           {[
-            { src: "/img/flag-team.jpg", title: "راية خفّاقة", sub: "تحية العلم واجب كل مواطن ومواطنة" },
+            { src: "/img/flag-team.jpg", title: "راية خفّاقة", sub: "تحية العلم واجب كل مواطن" },
             { src: "/img/soldier-gear.jpg", title: "أبطالنا على الثغور", sub: "رجال يصونون حدود الوطن" },
-            { src: "/img/female-soldier.jpg", title: "بنات الوطن", sub: "نساء يقفن في صف الوطن" },
             { src: "/img/parade.jpg", title: "عرض العز", sub: "صفوف حماة الوطن البواسل" },
           ].map((g, i) => (
             <motion.figure
@@ -448,7 +447,7 @@ export default function Experience({ initiative, stats }: ExperienceProps) {
             <Medal className="h-3.5 w-3.5" /> جدار الشرف
           </span>
           <h2 className="font-ruqaa text-3xl font-bold sm:text-4xl">
-            شرف المشاركة في <span className="gold-text">يامال العز</span>
+            شرف المشارك في <span className="gold-text">يامال العز</span>
           </h2>
         </Reveal>
         <HonorWall

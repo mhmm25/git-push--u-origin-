@@ -41,9 +41,9 @@ type InitiativeRow = {
   signups: number;
 };
 
-const ROLES = ["رائدة/رائد النشاط", "معلمة/معلم", "الموجهة/الموجه الطلابي", "سفير/ة الثقافة", "مساعد إداري", "وكيلة/وكيل", "قائدة/قائد المدرسة", "أخرى"];
-const PRINCIPAL_TITLES = ["قائدة المدرسة", "مدير المدرسة"];
-const AUDIENCES = ["للطالبات والطلاب", "للطالبات", "للطلاب"];
+const ROLES = ["رائد النشاط", "معلم", "الموجه الطلابي", "سفير الثقافة", "مساعد إداري", "وكيل المدرسة", "مدير المدرسة", "أخرى"];
+const PRINCIPAL_TITLES = ["مدير المدرسة"];
+const AUDIENCES = ["للطلاب", "بنين", "مختلط"];
 const STAGES = ["جميع المراحل الدراسية", "المرحلة الابتدائية", "المرحلة المتوسطة", "المرحلة الثانوية"];
 
 type FormState = {
@@ -64,9 +64,9 @@ const emptyForm: FormState = {
   schoolName: "",
   principalName: "",
   leaderName: "",
-  leaderRole: "رائدة/رائد النشاط",
-  principalTitle: "قائدة المدرسة",
-  audience: "للطالبات والطلاب",
+  leaderRole: "رائد/رائد النشاط",
+  principalTitle: "مدير المدرسة",
+  audience: "للطلاب",
   stage: "جميع المراحل الدراسية",
 };
 
@@ -325,7 +325,7 @@ export default function AdminApp() {
           {[
             { icon: School, label: "نسخة منشأة", value: rows.length },
             { icon: Eye, label: "إجمالي المشاهدات", value: rows.reduce((a, r) => a + r.views, 0) },
-            { icon: Users, label: "إجمالي المشاركات", value: rows.reduce((a, r) => a + r.signups, 0) },
+            { icon: Users, label: "إجمالي المشاركين", value: rows.reduce((a, r) => a + r.signups, 0) },
           ].map((s) => (
             <div key={s.label} className="glass rounded-2xl px-4 py-6 text-center">
               <s.icon className="mx-auto mb-2 h-5 w-5 text-gold" />
@@ -341,7 +341,7 @@ export default function AdminApp() {
             <Sparkles className="mx-auto mb-5 h-10 w-10 text-gold" />
             <h2 className="mb-3 font-ruqaa text-3xl font-bold text-sand">لا توجد نسخ بعد</h2>
             <p className="mx-auto mb-8 max-w-md leading-loose text-mist">
-              أنشئ أول نسخة من مبادرة «يامال العز» بكتابة اسم المدرسة وقائدتها ومنفذ/ة
+              أنشئ أول نسخة من مبادرة «يامال العز» بكتابة اسم المدرسة وقائدتها ومنفذ
               المبادرة، وستحصلين فوراً على رابط مشاهدة ورابط تعديل خاصين بها.
             </p>
             <button onClick={openCreate} className="btn-gold px-8 py-4">
@@ -370,7 +370,7 @@ export default function AdminApp() {
                         {r.region && <span className="chip !py-1 !text-[11px]">تعليم {r.region}</span>}
                       </div>
                       <p className="text-sm leading-relaxed text-mist">
-                        {r.title} — منفذ/ة المبادرة: <span className="text-sand">{r.leaderName}</span> —
+                        {r.title} — منفذ المبادرة: <span className="text-sand">{r.leaderName}</span> —
                         {r.principalTitle}: <span className="text-sand">{r.principalName}</span>
                       </p>
                       <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-mist">
@@ -511,7 +511,7 @@ export default function AdminApp() {
                 </div>
                 <div>
                   <label className="mb-2 block text-sm font-bold text-gold-soft">
-                    اسم قائدة المدرسة <span className="text-gold">*</span>
+                    اسم مدير المدرسة <span className="text-gold">*</span>
                   </label>
                   <input
                     className="input-dark"
@@ -523,7 +523,7 @@ export default function AdminApp() {
                 </div>
                 <div>
                   <label className="mb-2 block text-sm font-bold text-gold-soft">
-                    اسم منفذ/ة المبادرة <span className="text-gold">*</span>
+                    اسم منفذ المبادرة <span className="text-gold">*</span>
                   </label>
                   <input
                     className="input-dark"
@@ -534,7 +534,7 @@ export default function AdminApp() {
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="mb-2 block text-sm font-bold text-gold-soft">صفة المنفذ/ة</label>
+                  <label className="mb-2 block text-sm font-bold text-gold-soft">صفة المنفذ</label>
                   <div className="flex flex-wrap gap-2">
                     {ROLES.map((role) => (
                       <button
@@ -553,7 +553,7 @@ export default function AdminApp() {
                   </div>
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="mb-2 block text-sm font-bold text-gold-soft">مسمى قائد/ة المدرسة</label>
+                  <label className="mb-2 block text-sm font-bold text-gold-soft">مسمى مدير المدرسة</label>
                   <div className="flex flex-wrap gap-2">
                     {PRINCIPAL_TITLES.map((t) => (
                       <button key={t} type="button" onClick={() => setForm({ ...form, principalTitle: t })}
@@ -565,7 +565,7 @@ export default function AdminApp() {
                   <label className="mb-2 block text-sm font-bold text-gold-soft">الجمهور المستهدف</label>
                   <div className="flex flex-wrap gap-2">
                     {AUDIENCES.map((a) => (
-                      <button key={a} type="button" onClick={() => setForm({ ...form, audience: a, principalTitle: a === "للطلاب" ? "مدير المدرسة" : a === "للطالبات" ? "قائدة المدرسة" : form.principalTitle })}
+                      <button key={a} type="button" onClick={() => setForm({ ...form, audience: a, principalTitle: a === "للطلاب" ? "مدير المدرسة" : a === "للطلاب" ? "مدير المدرسة" : form.principalTitle })}
                         className={`rounded-full border px-4 py-2 text-sm font-bold transition ${form.audience === a ? "border-gold bg-gold/15 text-gold-soft" : "border-gold/15 text-mist hover:border-gold/40"}`}>{a}</button>
                     ))}
                   </div>
