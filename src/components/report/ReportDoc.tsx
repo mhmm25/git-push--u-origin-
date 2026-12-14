@@ -113,8 +113,9 @@ export default function ReportDoc({ data }: { data: ReportData }) {
             <img src="/img/saudi-emblem.svg" alt="شعار المملكة العربية السعودية" className="h-20 w-auto" />
           </div>
           {/* يسار الترويسة: شعار وزارة التعليم */}
-          <div className="flex flex-col items-center pt-3">
-            <img src="/img/moe-logo.png" alt="شعار وزارة التعليم" className="h-14 w-auto object-contain" />
+          <div className="flex flex-col items-center pt-1 text-center">
+            <img src="/img/moe-logo.png" alt="شعار وزارة التعليم" className="h-20 w-auto max-w-[150px] object-contain" />
+            <span className="sr-only">وزارة التعليم</span>
           </div>
         </header>
 
