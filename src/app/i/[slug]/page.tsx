@@ -27,6 +27,7 @@ export default async function InitiativePage({
         principalName: initiative.principalName,
         leaderName: initiative.leaderName,
         leaderRole: initiative.leaderRole,
+        principalTitle: initiative.principalTitle,
       }}
       stats={{ views: stats.views, signups: stats.signups, salutes: stats.salutes }}
     />

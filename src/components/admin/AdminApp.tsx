@@ -33,6 +33,7 @@ type InitiativeRow = {
   principalName: string;
   leaderName: string;
   leaderRole: string;
+  principalTitle: string;
   audience: string;
   stage: string;
   createdAt: string;
@@ -40,7 +41,8 @@ type InitiativeRow = {
   signups: number;
 };
 
-const ROLES = ["رائدة/رائد النشاط", "معلمة/معلم", "الموجهة/الموجه الطلابي", "وكيلة/وكيل", "قائدة/قائد المدرسة", "أخرى"];
+const ROLES = ["رائدة/رائد النشاط", "معلمة/معلم", "الموجهة/الموجه الطلابي", "سفير/ة الثقافة", "مساعد إداري", "وكيلة/وكيل", "قائدة/قائد المدرسة", "أخرى"];
+const PRINCIPAL_TITLES = ["قائدة المدرسة", "مدير المدرسة"];
 const AUDIENCES = ["للطالبات والطلاب", "للطالبات", "للطلاب"];
 const STAGES = ["جميع المراحل الدراسية", "المرحلة الابتدائية", "المرحلة المتوسطة", "المرحلة الثانوية"];
 
@@ -51,6 +53,7 @@ type FormState = {
   principalName: string;
   leaderName: string;
   leaderRole: string;
+  principalTitle: string;
   audience: string;
   stage: string;
 };
@@ -62,6 +65,7 @@ const emptyForm: FormState = {
   principalName: "",
   leaderName: "",
   leaderRole: "رائدة/رائد النشاط",
+  principalTitle: "قائدة المدرسة",
   audience: "للطالبات والطلاب",
   stage: "جميع المراحل الدراسية",
 };
@@ -162,6 +166,7 @@ export default function AdminApp() {
       principalName: row.principalName,
       leaderName: row.leaderName,
       leaderRole: row.leaderRole,
+      principalTitle: row.principalTitle,
       audience: row.audience,
       stage: row.stage,
     });
@@ -366,7 +371,7 @@ export default function AdminApp() {
                       </div>
                       <p className="text-sm leading-relaxed text-mist">
                         {r.title} — منفذ/ة المبادرة: <span className="text-sand">{r.leaderName}</span> —
-                        قائدة المدرسة: <span className="text-sand">{r.principalName}</span>
+                        {r.principalTitle}: <span className="text-sand">{r.principalName}</span>
                       </p>
                       <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-mist">
                         <span className="chip !py-1 !text-[11px]">
@@ -544,6 +549,15 @@ export default function AdminApp() {
                       >
                         {role}
                       </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="mb-2 block text-sm font-bold text-gold-soft">مسمى قائد/ة المدرسة</label>
+                  <div className="flex flex-wrap gap-2">
+                    {PRINCIPAL_TITLES.map((t) => (
+                      <button key={t} type="button" onClick={() => setForm({ ...form, principalTitle: t })}
+                        className={`rounded-full border px-4 py-2 text-sm font-bold transition ${form.principalTitle === t ? "border-gold bg-gold/15 text-gold-soft" : "border-gold/15 text-mist hover:border-gold/40"}`}>{t}</button>
                     ))}
                   </div>
                 </div>

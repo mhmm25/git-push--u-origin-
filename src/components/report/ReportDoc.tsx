@@ -16,6 +16,7 @@ export type ReportData = {
     principalName: string;
     leaderName: string;
     leaderRole: string;
+    principalTitle: string;
     createdAt: string;
   };
   stats: {
@@ -87,7 +88,7 @@ export default function ReportDoc({ data }: { data: ReportData }) {
             </button>
           </div>
           <button onClick={() => window.print()} className="btn-gold px-7 py-2.5 text-sm">
-            <Printer className="h-4 w-4" /> طباعة / تنزيل PDF
+            <Printer className="h-4 w-4" /> تنزيل PDF
           </button>
         </div>
       </div>
@@ -149,7 +150,7 @@ export default function ReportDoc({ data }: { data: ReportData }) {
               <td className={td}>
                 {initiative.leaderName} ({initiative.leaderRole})
               </td>
-              <td className={`${td} bg-[#0e7a4f]/10 font-bold`}>قائدة المدرسة</td>
+              <td className={`${td} bg-[#0e7a4f]/10 font-bold`}>{initiative.principalTitle}</td>
               <td className={td}>{initiative.principalName}</td>
             </tr>
             <tr>
@@ -276,7 +277,7 @@ export default function ReportDoc({ data }: { data: ReportData }) {
             <p className="text-ink/70">التوقيع: ..............................</p>
           </div>
           <div>
-            <p className="mb-1 font-bold text-[#0b5a3b]">تعتمد — قائدة/قائد المدرسة</p>
+            <p className="mb-1 font-bold text-[#0b5a3b]">تعتمد — {initiative.principalTitle}</p>
             <p className="mb-6">{initiative.principalName}</p>
             <p className="text-ink/70">التوقيع والختم: ..............................</p>
           </div>

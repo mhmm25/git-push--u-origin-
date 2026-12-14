@@ -32,6 +32,7 @@ export async function PATCH(req: Request, ctx: Ctx) {
     leaderRole: string;
     audience: string;
     stage: string;
+    principalTitle: string;
   }>;
 
   const [updated] = await db
@@ -45,6 +46,7 @@ export async function PATCH(req: Request, ctx: Ctx) {
       ...(body.leaderRole !== undefined ? { leaderRole: body.leaderRole } : {}),
       ...(body.audience !== undefined ? { audience: body.audience } : {}),
       ...(body.stage !== undefined ? { stage: body.stage } : {}),
+      ...(body.principalTitle !== undefined ? { principalTitle: body.principalTitle } : {}),
     })
     .where(eq(initiatives.id, initiative.id))
     .returning();

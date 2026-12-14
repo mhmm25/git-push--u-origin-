@@ -37,6 +37,7 @@ export async function POST(_req: Request, ctx: Ctx) {
       leaderRole: src.leaderRole,
       audience: src.audience,
       stage: src.stage,
+      principalTitle: src.principalTitle,
     })
     .returning();
 

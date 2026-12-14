@@ -22,6 +22,7 @@ import Quiz from "@/components/experience/Quiz";
 import Salute from "@/components/experience/Salute";
 import RegisterForm, { type RegisteredInfo } from "@/components/experience/RegisterForm";
 import HonorWall from "@/components/experience/HonorWall";
+import InitiativeFilm from "@/components/experience/InitiativeFilm";
 
 export type ExperienceProps = {
   initiative: {
@@ -34,6 +35,7 @@ export type ExperienceProps = {
     principalName: string;
     leaderName: string;
     leaderRole: string;
+    principalTitle: string;
   };
   stats: { views: number; signups: number; salutes: number };
 };
@@ -296,6 +298,46 @@ export default function Experience({ initiative, stats }: ExperienceProps) {
         </div>
       </div>
 
+      {/* ============ فيلم ووسائط المبادرة ============ */}
+      <section id="media" className="relative mx-auto max-w-6xl px-6 py-24">
+        <Reveal className="mb-10 text-center">
+          <span className="chip mb-5">
+            <Sparkles className="h-3.5 w-3.5" /> وسائط المبادرة
+          </span>
+          <h2 className="font-ruqaa text-4xl font-bold sm:text-5xl">فيلم <span className="gold-text">يامال العز</span></h2>
+          <p className="mx-auto mt-4 max-w-2xl leading-loose text-mist">الآن يعمل الفيديو والصوت بداخل المبادرة: فيلم وأناشيد أصلية تعمل من المتصفح مباشرة، وتظهر نفس اللحظات والصور والمعاني.</p>
+        </Reveal>
+        <Reveal delay={0.08} className="flex justify-center">
+          <InitiativeFilm />
+        </Reveal>
+      </section>
+
+      {/* ============ فقرات المبادرة ============ */}
+      <section id="paragraphs" className="relative mx-auto max-w-6xl px-6 py-28">
+        <Reveal className="mb-14 text-center">
+          <span className="chip mb-5">فقرات وأقسام المبادرة</span>
+          <h2 className="font-ruqaa text-4xl font-bold sm:text-5xl">تنسيق <span className="gold-text">الفقرات والصفحات</span></h2>
+        </Reveal>
+        <div className="grid gap-5 md:grid-cols-2">
+          {[
+            { n: "٠١", title: "عن المبادرة", body: "مبادرة يامال العز دعوة تربوية وطنية تعمّق الانتماء والاعتزاز بجنود وجنديات الوطن، وتعرّف الطلبة بدورهم في حماية أمن البلاد واستقرارها." },
+            { n: "٠٢", title: "الأهداف", body: "تعزيز الهوية الوطنية، وترسيخ قيم الشكر والوفاء لحماة الوطن، ونشر ثقافة الاعتزاز بالعلم والنشيد والانتماء الوطني في الحياة المدرسية." },
+            { n: "٠٣", title: "الفئات المستهدفة", body: "الطلبة والطالبات والمعلمون والمعلمات والإداريون وجميع منسوبو المدرسة في المرحلة الابتدائية والمتوسطة والثانوية، وجميع المراحل بحسب نسخة المدرسة." },
+            { n: "٠٤", title: "آلية التنفيذ", body: "تطلق المدرسة رابطها الخاص، ويتفاعل الطلبة مع الفيلم والأناشيد والاختبار والطباعة، ثم يسجلون في سجل الاعتزاز وتُرصد نتائجهم تلقائياً في لوحة المتابعة." },
+            { n: "٠٥", title: "المتابعة والقياس", body: "تتابع المنفذ/ة عدد المشاهدات والمشاركات ودرجات الاختبار والتفاعل اليومي من رابطها الخاص، مع خلو التقرير من الأسماء أو إظهارها عند الحاجة الرسمية." },
+            { n: "٠٦", title: "الخاتمة", body: "رسالة وفاء من المجتمع المدرسي إلى جنود وجنديات الوطن: يامال العز نردّها.. وجنودنا تجسّدها — تقديراً وحباً ووفاءً لمن يقفون على الثغور." },
+          ].map((item) => (
+            <Reveal key={item.n} delay={Number(item.n.replace("٠","")) * 0.04}>
+              <article className="glass group h-full rounded-3xl border-r-4 border-gold/60 p-7 transition-transform duration-500 hover:-translate-y-1">
+                <p className="gold-text font-ruqaa text-5xl font-bold">{item.n}</p>
+                <h3 className="mt-4 text-2xl font-extrabold text-sand">{item.title}</h3>
+                <p className="mt-3 leading-loose text-mist">{item.body}</p>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
       {/* ============ قسم الوفاء ============ */}
       <section id="tribute" className="relative overflow-hidden">
         <div className="absolute inset-0">
@@ -429,7 +471,7 @@ export default function Experience({ initiative, stats }: ExperienceProps) {
             {initiative.region ? ` — تعليم ${initiative.region}` : ""}
             <br />
             من إعداد {initiative.leaderName} ({initiative.leaderRole}) — بإشراف{" "}
-            {initiative.principalName}
+            {initiative.principalTitle} {initiative.principalName}
           </p>
           <div className="flex items-center gap-3 text-xs text-mist/70">
             <span className="ornament-line w-16" />

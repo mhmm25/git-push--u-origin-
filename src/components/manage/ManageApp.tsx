@@ -35,6 +35,7 @@ export type ManageData = {
     principalName: string;
     leaderName: string;
     leaderRole: string;
+    principalTitle: string;
     audience: string;
     stage: string;
     createdAt: string;
@@ -57,7 +58,8 @@ export type ManageData = {
   }[];
 };
 
-const ROLES = ["رائدة/رائد النشاط", "معلمة/معلم", "الموجهة/الموجه الطلابي", "وكيلة/وكيل", "قائدة/قائد المدرسة", "أخرى"];
+const ROLES = ["رائدة/رائد النشاط", "معلمة/معلم", "الموجهة/الموجه الطلابي", "سفير/ة الثقافة", "مساعد إداري", "وكيلة/وكيل", "قائدة/قائد المدرسة", "أخرى"];
+const PRINCIPAL_TITLES = ["قائدة المدرسة", "مدير المدرسة"];
 const AUDIENCES = ["للطالبات والطلاب", "للطالبات", "للطلاب"];
 const STAGES = ["جميع المراحل الدراسية", "المرحلة الابتدائية", "المرحلة المتوسطة", "المرحلة الثانوية"];
 
@@ -152,6 +154,7 @@ export default function ManageApp({ data }: { data: ManageData }) {
     principalName: initiative.principalName,
     leaderName: initiative.leaderName,
     leaderRole: initiative.leaderRole,
+    principalTitle: initiative.principalTitle,
     audience: initiative.audience,
     stage: initiative.stage,
   });
@@ -170,7 +173,7 @@ export default function ManageApp({ data }: { data: ManageData }) {
   const copyView = async () => {
     try {
       await navigator.clipboard.writeText(viewUrl);
-      showToast("تم نسخ رابط المشاهدة — أرسليه للفئة المستهدفة");
+      showToast("تم نسخ رابط العرض العام العام — شاركه مع الطلبة والطالبات والمنسوبين");
     } catch {
       showToast("تعذر النسخ");
     }
@@ -221,18 +224,18 @@ export default function ManageApp({ data }: { data: ManageData }) {
               <p className="font-ruqaa text-lg font-bold leading-tight text-gold-soft">
                 {initiative.title}
               </p>
-              <p className="text-[11px] text-mist">{initiative.schoolName}</p>
+              <p className="text-[11px] text-mist">{initiative.schoolName} — الرابط الخاص بـ{initiative.leaderRole}: {initiative.leaderName}</p>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <button onClick={copyView} className="btn-ghost !border-mint/30 px-4 py-2 text-xs !text-mint">
-              <Copy className="h-3.5 w-3.5" /> نسخ رابط المشاهدة
+              <Copy className="h-3.5 w-3.5" /> نسخ رابط العرض العام
             </button>
             <a href={`/i/${initiative.slug}`} target="_blank" className="btn-ghost px-4 py-2 text-xs">
               <ExternalLink className="h-3.5 w-3.5" /> فتح صفحة المبادرة
             </a>
             <a href={reportUrl} className="btn-gold px-5 py-2 text-xs">
-              <FileText className="h-3.5 w-3.5" /> التقرير الرسمي
+              <FileText className="h-3.5 w-3.5" /> تنزيل PDF / التقرير
             </a>
           </div>
         </div>
@@ -247,8 +250,8 @@ export default function ManageApp({ data }: { data: ManageData }) {
         >
           <Lock className="mt-0.5 h-5 w-5 flex-none text-gold" />
           <p className="text-sm leading-loose text-gold-soft">
-            هذه صفحتك الخاصة برابط التعديل — <b>لا تشاركها مع أحد</b>. من هنا فقط تتابعن
-            التحليلات وتنزلين التقرير الرسمي. زائرات رابط المشاهدة لا يستطعن الوصول لهذه
+            هذه صفحتك الخاصة برابط التعديل — <b>لا تشاركها مع أحد</b>. من هنا فقط تتابع
+            التحليلات ويمكنك تنزيل التقرير الرسمي. زوار رابط العرض العام لا يستطيعون الوصول لهذه
             الصفحة ولا للتقرير، ولا نطلب منك رفع أي شواهد — كل الإثباتات تُجمع آلياً.
           </p>
         </motion.div>
@@ -326,7 +329,7 @@ export default function ManageApp({ data }: { data: ManageData }) {
                 />
               </div>
               <div>
-                <label className="mb-1.5 block text-xs font-bold text-gold-soft">قائدة المدرسة</label>
+                <label className="mb-1.5 block text-xs font-bold text-gold-soft">{form.principalTitle}</label>
                 <input
                   className="input-dark !py-3 text-sm"
                   value={form.principalName}
@@ -357,6 +360,15 @@ export default function ManageApp({ data }: { data: ManageData }) {
                     >
                       {r}
                     </button>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <label className="mb-1.5 block text-xs font-bold text-gold-soft">مسمى قائد/ة المدرسة</label>
+                <div className="flex flex-wrap gap-1.5">
+                  {PRINCIPAL_TITLES.map((t) => (
+                    <button key={t} type="button" onClick={() => setForm({ ...form, principalTitle: t })}
+                      className={`rounded-full border px-3 py-1.5 text-xs font-bold transition ${form.principalTitle === t ? "border-gold bg-gold/15 text-gold-soft" : "border-gold/15 text-mist hover:border-gold/40"}`}>{t}</button>
                   ))}
                 </div>
               </div>
@@ -398,7 +410,7 @@ export default function ManageApp({ data }: { data: ManageData }) {
                 <span className="chip !py-0.5 !text-[11px]">{participants.length}</span>
               </h2>
               <a href={reportUrl} className="btn-ghost px-4 py-2 text-xs">
-                <Printer className="h-3.5 w-3.5" /> طباعة التقرير
+                <Printer className="h-3.5 w-3.5" /> تنزيل PDF
               </a>
             </div>
             <div className="max-h-[430px] overflow-y-auto">

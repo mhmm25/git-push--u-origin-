@@ -32,6 +32,7 @@ export async function POST(req: Request) {
     leaderRole: string;
     audience: string;
     stage: string;
+    principalTitle: string;
   }>;
 
   if (!body.schoolName?.trim() || !body.principalName?.trim() || !body.leaderName?.trim()) {
@@ -54,6 +55,7 @@ export async function POST(req: Request) {
       leaderRole: body.leaderRole?.trim() || "رائدة النشاط",
       audience: body.audience?.trim() || "للطالبات والطلاب",
       stage: body.stage?.trim() || "جميع المراحل الدراسية",
+      principalTitle: body.principalTitle?.trim() || "قائدة المدرسة",
     })
     .returning();
 

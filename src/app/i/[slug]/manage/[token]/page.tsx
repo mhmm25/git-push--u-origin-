@@ -31,6 +31,7 @@ export default async function ManagePage({
       principalName: initiative.principalName,
       leaderName: initiative.leaderName,
       leaderRole: initiative.leaderRole,
+      principalTitle: initiative.principalTitle,
       createdAt: initiative.createdAt.toISOString(),
     },
     stats,

@@ -30,6 +30,7 @@ export default async function ReportPage({
       principalName: initiative.principalName,
       leaderName: initiative.leaderName,
       leaderRole: initiative.leaderRole,
+      principalTitle: initiative.principalTitle,
       createdAt: initiative.createdAt.toISOString(),
     },
     stats,
