@@ -202,7 +202,7 @@ export default function ManageApp({ data }: { data: ManageData }) {
     () => [
       { icon: Eye, label: "مشاهدات الرابط", value: stats.views, hint: "كل فتح لرابط المشاهدة يُحتسب هنا" },
       { icon: Users, label: "المسجلات في سجل الاعتزاز", value: stats.signups, hint: "إثباتات المشارك الموثقة" },
-      { icon: Flag, label: "أدّين التحية للعلم", value: stats.salutes, hint: "تفاعل «حيّي العلم»" },
+      { icon: Flag, label: "أدّوا التحية للعلم", value: stats.salutes, hint: "تفاعل «حيّي العلم»" },
       { icon: Award, label: "متوسط الاختبار", value: `${stats.avgQuiz} / 5`, hint: "نتائج لعبة المعلومات الوطنية" },
       { icon: Percent, label: "نسبة التحويل", value: `${stats.conversion}٪`, hint: "من مشاهدة إلى تسجيل" },
     ],
@@ -418,7 +418,7 @@ export default function ManageApp({ data }: { data: ManageData }) {
                 <p className="px-7 py-14 text-center text-sm leading-loose text-mist">
                   <Sparkles className="mx-auto mb-3 h-7 w-7 text-gold" />
                   لا توجد تسجيلات بعد — شارك رابط المشاهدة مع الفئة المستهدفة
-                  وستظهر المشاركين هنا لحظياً.
+                  وسيظهر المشاركون هنا لحظياً.
                 </p>
               ) : (
                 <table className="w-full text-right text-sm">
@@ -441,7 +441,7 @@ export default function ManageApp({ data }: { data: ManageData }) {
                         <td className="px-5 py-3">{p.quizScore}/5</td>
                         <td className="px-5 py-3">
                           {p.saluted ? (
-                            <span className="text-mint">أدّتها</span>
+                            <span className="text-mint">أدّاها</span>
                           ) : (
                             <span className="text-mist/50">—</span>
                           )}

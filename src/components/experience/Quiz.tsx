@@ -28,13 +28,13 @@ const QUESTIONS: Q[] = [
     answer: 3,
   },
   {
-    q: "أكملي النشيد: «يامال العز نردّها.. وجنودنا ____»",
+    q: "أكمل النشيد: «يامال العز نردّها.. وجنودنا ____»",
     options: ["تجسّدها", "تسمعها", "تقرؤها", "ترويها"],
     answer: 0,
   },
 ];
 
-/** لعبة «اختبري معلوماتك الوطنية» — تفاعلية بالكامل */
+/** لعبة «اختبر معلوماتك الوطنية» — تفاعلية بالكامل */
 export default function Quiz({ onDone }: { onDone: (score: number) => void }) {
   const [step, setStep] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);

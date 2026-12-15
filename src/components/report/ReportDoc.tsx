@@ -178,7 +178,7 @@ export default function ReportDoc({ data }: { data: ReportData }) {
             {[
               ["عدد مشاهدات رابط المبادرة", `${stats.views}`, "إجمالي من فتحوا رابط المشاهدة"],
               ["عدد المسجلات في سجل الاعتزاز", `${stats.signups}`, "إثباتات المشارك الموثقة بالمنصة"],
-              ["عدد من أدّين التحية للعلم", `${stats.salutes}`, "تفاعل «حيّي العلم» داخل المبادرة"],
+              ["عدد من أدّوا التحية للعلم", `${stats.salutes}`, "تفاعل «حيّي العلم» داخل المبادرة"],
               ["متوسط درجات الاختبار الوطني", `${stats.avgQuiz} من 5`, "نتائج لعبة المعلومات الوطنية"],
               ["نسبة التحويل من مشاهدة إلى تسجيل", `${stats.conversion}٪`, "مؤشر فاعلية الوصول والاستجابة"],
             ].map(([label, value, hint], i) => (
@@ -249,7 +249,7 @@ export default function ReportDoc({ data }: { data: ReportData }) {
                   </td>
                   <td className={tdC}>{withNames ? p.grade || "—" : "—"}</td>
                   <td className={tdC}>{p.quizScore} / 5</td>
-                  <td className={tdC}>{p.saluted ? "أدّتها" : "—"}</td>
+                  <td className={tdC}>{p.saluted ? "أدّاها" : "—"}</td>
                   <td className={`${tdC} text-[13.5px]`}>{fmtDateTime(p.createdAt)}</td>
                 </tr>
               ))
@@ -278,7 +278,7 @@ export default function ReportDoc({ data }: { data: ReportData }) {
             <p className="text-ink/70">التوقيع: ..............................</p>
           </div>
           <div>
-            <p className="mb-1 font-bold text-[#0b5a3b]">تعتمد — {initiative.principalTitle}</p>
+            <p className="mb-1 font-bold text-[#0b5a3b]">يعتمد — {initiative.principalTitle}</p>
             <p className="mb-6">{initiative.principalName}</p>
             <p className="text-ink/70">التوقيع والختم: ..............................</p>
           </div>
@@ -292,7 +292,7 @@ export default function ReportDoc({ data }: { data: ReportData }) {
           </p>
           <p>
             {withNames
-              ? "هذه النسخة تتضمن أسماء المشاركين/المشاركين — تُستخدم لأغراض التوثيق الرسمي فقط."
+              ? "هذه النسخة تتضمن أسماء المشاركين — تُستخدم لأغراض التوثيق الرسمي فقط."
               : "هذه النسخة بدون أسماء حفاظاً على خصوصية المشاركين — تتوفر نسخة بالأسماء عند الحاجة الرسمية."}
           </p>
           <p>

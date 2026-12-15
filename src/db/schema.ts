@@ -57,7 +57,7 @@ export const participants = pgTable(
     name: text("name").notNull(),
     grade: text("grade").notNull().default(""), // الصف / الفصل
     quizScore: integer("quiz_score").notNull().default(0), // من 5
-    saluted: boolean("saluted").notNull().default(false), // أدّت التحية للعلم
+    saluted: boolean("saluted").notNull().default(false), // أدّى التحية للعلم
     createdAt: timestamp("created_at", { withTimezone: true })
       .defaultNow()
       .notNull(),

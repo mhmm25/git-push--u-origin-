@@ -376,10 +376,10 @@ export default function Experience({ initiative, stats }: ExperienceProps) {
               <Sparkles className="h-3.5 w-3.5" /> لعبة وطنية
             </span>
             <h2 className="font-ruqaa text-4xl font-bold sm:text-5xl">
-              اختبري <span className="gold-text">معلوماتك الوطنية</span>
+              اختبر <span className="gold-text">معلوماتك الوطنية</span>
             </h2>
             <p className="mx-auto mt-4 max-w-xl leading-loose text-mist">
-              خمسة أسئلة سريعة.. أجب عنها واجمعي النقاط — نتيجتك تُوثَّق مع
+              خمسة أسئلة سريعة.. أجب عنها واجمع النقاط — نتيجتك تُوثَّق مع
               مشاركتك في سجل الاعتزاز.
             </p>
           </Reveal>
