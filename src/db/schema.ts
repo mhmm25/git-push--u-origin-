@@ -65,6 +65,29 @@ export const participants = pgTable(
   (t) => [index("participants_initiative_idx").on(t.initiativeId)],
 );
 
+/** مشاركات الجمهور في لوحة العز: رسائل، بطاقات، رسومات، رسائل صوتية */
+export const wallPosts = pgTable(
+  "wall_posts",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    initiativeId: uuid("initiative_id")
+      .notNull()
+      .references(() => initiatives.id, { onDelete: "cascade" }),
+    kind: text("kind").notNull().default("message"), // message | card | draw | voice
+    region: text("region").notNull().default("الرياض"),
+    name: text("name").notNull().default(""),
+    role: text("role").notNull().default("طالب"),
+    message: text("message").notNull().default(""),
+    media: text("media").notNull().default(""), // dataURL للرسمة أو التسجيل
+    approved: boolean("approved").notNull().default(true),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+  },
+  (t) => [index("wall_posts_initiative_idx").on(t.initiativeId)],
+);
+
 export type Initiative = typeof initiatives.$inferSelect;
 export type Participant = typeof participants.$inferSelect;
 export type Visit = typeof visits.$inferSelect;
+export type WallPost = typeof wallPosts.$inferSelect;

@@ -23,6 +23,7 @@ import Salute from "@/components/experience/Salute";
 import RegisterForm, { type RegisteredInfo } from "@/components/experience/RegisterForm";
 import HonorWall from "@/components/experience/HonorWall";
 import InitiativeFilm from "@/components/experience/InitiativeFilm";
+import WallActivity from "@/components/experience/WallActivity";
 
 export type ExperienceProps = {
   initiative: {
@@ -311,6 +312,9 @@ export default function Experience({ initiative, stats }: ExperienceProps) {
           <InitiativeFilm />
         </Reveal>
       </section>
+
+      {/* ============ لوحة العز ومعرض الوفاء ============ */}
+      <WallActivity slug={initiative.slug} initialStats={{ views, signups }} />
 
       {/* ============ فقرات المبادرة ============ */}
       <section id="paragraphs" className="relative mx-auto max-w-6xl px-6 py-28">
